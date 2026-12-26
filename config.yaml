@@ -1,0 +1,36 @@
+days: 10
+bar: 60m
+price_history: 60d      # price-only history used for technical features and levels
+max_usd_per_actor_run: 1.0
+
+limits:
+  naver_posts_per_stock: 500     # busy boards need more to cover 10 days (costs more)
+  lihkg_search_results: 30
+  lihkg_threads_per_stock: 5
+  lihkg_replies_per_thread: 30
+  telegram_messages: 500
+  news_per_stock: 25
+
+actors:
+  lihkg: claude_code_reviewer/lihkg-scraper-en
+  naver: hgservices/naver-stock-discussion-scraper
+  telegram: automation-lab/telegram-scraper
+
+# Add PUBLIC stock-chat channel usernames (the part after t.me/). Open https://t.me/s/<name> to check.
+telegram_channels:
+  HK: []
+  KR: []
+
+assets:
+  HK:
+    - {symbol: 0700.HK, name: Tencent, aliases: [騰訊, 腾讯, Tencent, "0700"]}
+    - {symbol: 9988.HK, name: Alibaba, aliases: [阿里, Alibaba, BABA, "9988"]}
+    - {symbol: 3690.HK, name: Meituan, aliases: [美團, 美团, Meituan, "3690"]}
+    - {symbol: 1810.HK, name: Xiaomi, aliases: [小米, Xiaomi, "1810"]}
+    - {symbol: 0005.HK, name: HSBC, aliases: [匯豐, 汇丰, HSBC]}
+  KR:
+    - {symbol: 005930.KS, name: Samsung Electronics, aliases: [삼성전자, 삼전, Samsung Electronics, "005930"]}
+    - {symbol: 000660.KS, name: SK hynix, aliases: [SK하이닉스, 하이닉스, Hynix, "000660"]}
+    - {symbol: 035420.KS, name: NAVER, aliases: [네이버, NAVER, "035420"]}
+    - {symbol: 005380.KS, name: Hyundai Motor, aliases: [현대차, 현대자동차, Hyundai Motor, "005380"]}
+    - {symbol: 035720.KS, name: Kakao, aliases: [카카오, Kakao, "035720"]}

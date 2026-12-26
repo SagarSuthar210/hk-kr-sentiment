@@ -1,0 +1,7 @@
+.env
+data/
+output/demo/
+__pycache__/
+.venv/
+.pytest_cache/
+output/posts.csv
